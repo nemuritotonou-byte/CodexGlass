@@ -5,10 +5,15 @@ using CodexGlass;
 using System.Threading;
 class Smoke {
     static void Check(bool ok,string name) {
-        if(!ok) throw new Exception("FAIL "+name);
+        if(!ok) { Console.Error.WriteLine("FAIL "+name); throw new Exception(name); }
         Console.WriteLine("PASS "+name);
     }
     static void Pump() { for(int i=0;i<8;i++) { Application.DoEvents(); Thread.Sleep(10); } }
+    static bool FocusForm(Form form) {
+        var pending=WindowState.Confirm(form.Handle,delegate { return !form.IsDisposed; });
+        while(!pending.IsCompleted) { Application.DoEvents(); Thread.Sleep(1); }
+        return pending.Result && Win.HasFocus(form.Handle);
+    }
     [STAThread]
     static void Main() {
         Win.SetProcessDpiAwarenessContext(new IntPtr(-4));
@@ -43,6 +48,8 @@ class Smoke {
                 f.Show();
             }
             other.Left=270; front.Width=480;
+            // Keep unrelated desktop windows from interleaving with the test stack.
+            back.TopMost=true; other.TopMost=true;
             Pump();
             var a=new Point(140,100); var b=new Point(350,100);
             int old=Win.GetWindowLong(front.Handle,Win.ExStyle);
@@ -58,9 +65,9 @@ class Smoke {
                 Check(w.TargetBelow(a)==back.Handle && w.TargetBelow(b)==other.Handle,"two independent lower windows");
                 w.Apply(true,0);
                 Check(w.FastHit(a) && w.Covers(a) && w.TargetBelow(b)==other.Handle && Win.GetLayeredWindowAttributes(front.Handle,out key,out alpha,out flags) && alpha==0,"0% remains reversible");
-                Check(WindowState.Focus(back.Handle) && Win.GetForegroundWindow()==back.Handle,"focus lower window");
+                Check(FocusForm(back),"focus lower window");
                 w.Apply(false,85); Pump();
-                Check(WindowState.Focus(front.Handle) && Win.GetForegroundWindow()==front.Handle,"return to upper window");
+                Check(FocusForm(front),"return to upper window");
                 for(int i=0;i<100;i++) {
                     w.Apply(true,18); if(w.TargetBelow(a)!=back.Handle) throw new Exception("pass "+i);
                     w.Apply(false,92); if(!w.Covers(b)) throw new Exception("return "+i);
