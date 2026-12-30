@@ -1,0 +1,9 @@
+/settings.json
+/CodexGlass.exe
+/dist/
+/tests/*.exe
+/tests/*.png
+/tests/*.tmp.cs
+/tests/sandbox-home/
+*.user
+*.pdb

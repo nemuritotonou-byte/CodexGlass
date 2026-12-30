@@ -1,0 +1,20 @@
+{
+  "name": "codex-glass",
+  "version": "0.2.0",
+  "description": "Windows 版 Codex 双模式透明、右键穿透和前景增强助手。",
+  "author": {
+    "name": "nemuritotonou-byte"
+  },
+  "repository": "https://github.com/nemuritotonou-byte/CodexGlass",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Codex Glass",
+    "shortDescription": "打开 Windows 透明度面板，或恢复 Codex 窗口。",
+    "category": "Productivity",
+    "brandColor": "#2057C5",
+    "defaultPrompt": [
+      "打开 Codex Glass 透明度设置",
+      "停用 Codex Glass，恢复正常窗口"
+    ]
+  }
+}

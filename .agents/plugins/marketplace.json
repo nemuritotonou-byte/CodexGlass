@@ -1,0 +1,20 @@
+{
+  "name": "codex-glass-tools",
+  "interface": {
+    "displayName": "Codex Glass"
+  },
+  "plugins": [
+    {
+      "name": "codex-glass",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex-glass"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
